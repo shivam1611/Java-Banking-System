@@ -60,7 +60,11 @@ public class Account {
         System.out.println("Account Number: " + account_number);
         System.out.println("IFSC: " + ifsc);
         System.out.println("Balance: " + balance);
+        System.out.println("Account ID: "+ this.id);
 
+    }
+    public int getId(){
+        return this.id;
     }
 
     public static void main(String[] args) {

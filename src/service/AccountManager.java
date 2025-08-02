@@ -25,7 +25,9 @@ public class AccountManager {
         System.out.println("Set PIN:");
         String pin = sc.next();
         Account  acc = new Account(first_name, last_name,age, balance, pin);
-        accountMap.put(user_id, acc);
+        accountMap.put(acc.getId(), acc);
+        System.out.println(accountMap);
+
     }
 
     public void viewAllAccounts(){
@@ -33,6 +35,7 @@ public class AccountManager {
             acc.displayInfo();
         }
     }
+
     public Account getAccountById(int id) {
         return accountMap.get(id);  // fast O(1) lookup
     }
