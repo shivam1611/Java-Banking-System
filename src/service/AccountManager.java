@@ -9,7 +9,6 @@ import java.util.Scanner;
 import static model.Account.user_id;
 
 public class AccountManager {
-    private Account id;
     private Map<Integer, Account> accountMap = new HashMap<>();
 
     public void createAccount(){

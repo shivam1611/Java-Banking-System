@@ -2,6 +2,8 @@ package service;
 
 import model.Account;
 import service.AccountManager;
+
+import java.sql.SQLOutput;
 import java.util.Scanner;
 
 public class TransactionService {
@@ -45,5 +47,35 @@ public class TransactionService {
         } else {
             System.out.println("Account not found ❌");
         }
+    }
+
+    public Boolean transferAmount(int senderID, double amount, int recieverID) {
+        Account senderAC = accountManager.getAccountById(senderID);
+        Account recieverAC =accountManager.getAccountById(recieverID);
+        if(senderAC == null){
+            System.out.println("Sender's Account Not Found!!❌");
+            return false;
+        }
+        if (recieverAC == null){
+            System.out.println("Reciever's Account Not Found!!❌");
+            return false;
+        }
+
+        if (senderAC.getBalance() > amount){
+            senderAC.updateBalance(senderAC.getBalance() - amount);
+            recieverAC.updateBalance(recieverAC.getBalance() + amount);
+            System.out.println("Transaction Sucessfull ✅");
+            System.out.println("Final Balance:" + senderAC.getBalance());
+            return true;
+        }
+        else{
+            System.out.println("Insufficient Balance❌");
+            return false;
+        }
+
+
+
+
+
     }
 }

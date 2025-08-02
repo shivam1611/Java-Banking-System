@@ -41,16 +41,20 @@ public class Account {
         }
         if (amount > this.balance) {
             System.out.println("Insufficient Balance ❌");
-            getBalance();
+            System.out.println(getBalance());
             return false;
         }
         this.balance -= amount;
         return true;
     }
 
-//    Check Balance method
-    public void getBalance() {
-        System.out.println("Balance : " + this.balance);
+//    return Check Balance method
+    public Double getBalance() {
+        return this.balance;
+    }
+
+    public void updateBalance(double value){
+        this.balance = value;
     }
 
 //    Display Information method
