@@ -1,6 +1,8 @@
 package model;
 
 public class Account {
+    public static int user_id = 101;
+    private int id ;
     private String first_name;
     private String last_name;
     private int age;
@@ -17,8 +19,10 @@ public class Account {
         this.age = age;
         this.account_number = number;
         this.balance = balance;
+        this.id = user_id;
         this.pin = pin;
         number += 1;
+        user_id+=1;
     }
 
     // ######################## MEthods inside account class #####################################
@@ -56,6 +60,7 @@ public class Account {
         System.out.println("Account Number: " + account_number);
         System.out.println("IFSC: " + ifsc);
         System.out.println("Balance: " + balance);
+
     }
 
     public static void main(String[] args) {
